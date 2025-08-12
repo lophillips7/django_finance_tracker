@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Finance Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>body{font-family:system-ui,Arial;margin:24px} nav a{margin-right:12px}</style>
+</head>
+<body>
+  <nav>
+    <a href="{% url 'transactions:list' %}">Transactions</a>
+    <a href="{% url 'transactions:new' %}">Add</a>
+    <a href="{% url 'transactions:summary' %}">Summary</a>
+  </nav>
+  <hr>
+  {% block content %}{% endblock %}
+</body>
+</html>

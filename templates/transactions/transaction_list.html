@@ -1,0 +1,39 @@
+{% extends "transactions/base.html" %}
+{% block content %}
+<h2>Transactions</h2>
+
+<form method="get" style="margin:12px 0">
+  <input name="q" placeholder="Search category/description" value="{{ request.GET.q }}">
+  <select name="kind">
+    <option value="">All</option>
+    <option value="IN" {% if request.GET.kind == "IN" %}selected{% endif %}>Income</option>
+    <option value="EX" {% if request.GET.kind == "EX" %}selected{% endif %}>Expense</option>
+  </select>
+  <input type="date" name="start" value="{{ request.GET.start }}">
+  <input type="date" name="end" value="{{ request.GET.end }}">
+  <button type="submit">Filter</button>
+</form>
+
+<table border="1" cellpadding="6" cellspacing="0">
+  <tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th><th>Description</th></tr>
+  {% for t in txns %}
+  <tr>
+    <td>{{ t.date }}</td>
+    <td>{{ t.get_kind_display }}</td>
+    <td>{{ t.category }}</td>
+    <td>{{ t.amount }}</td>
+    <td>{{ t.description }}</td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="5">No transactions yet.</td></tr>
+  {% endfor %}
+</table>
+
+{% if is_paginated %}
+  <div style="margin-top:8px">
+    {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Prev</a>{% endif %}
+    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+    {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next</a>{% endif %}
+  </div>
+{% endif %}
+{% endblock %}
